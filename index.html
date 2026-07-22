@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAFA BEAUTY | Couture Click Pen Foundation</title>
+    <!-- Google Fonts: Bodoni Moda & Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;1,6..96,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dior-black: #111111;
+            --dior-gold: #c5a059;
+            --dior-nude: #f7ede8;
+            --dior-grey: #f9f9f9;
+            --text-muted: #666666;
+            --border-light: #e5e5e5;
+            --white: #ffffff;
+            --whatsapp-green: #25D366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--white);
+            color: var(--dior-black);
+            line-height: 1.7;
+            letter-spacing: 0.5px;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Bodoni Moda', serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 25px;
+        }
+
+        /* LOGO STYLES */
+        .brand-logo-img {
+            height: 45px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 50%;
+            display: block;
+        }
+
+        .hero-logo-img {
+            height: 140px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            display: block;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .footer-logo-img {
+            height: 80px;
+            width: auto;
+            object-fit: contain;
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+            display: block;
+        }
+
+        /* TOP NAVIGATION BAR */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-light);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dior-black);
+            font-size: 0.78rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--dior-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--dior-gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(180deg, var(--dior-nude) 0%, var(--white) 100%);
+            padding: 60px 0 40px;
+            text-align: center;
+        }
+
+        .hero-banner-img {
+            width: 100%;
+            max-width: 950px;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-top: 25px;
+        }
+
+        /* GENERAL SECTIONS */
+        section {
+            padding: 70px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 8px;
+        }
+
+        .section-header p {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .infographic-banner {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            display: block;
+        }
+
+        /* TESTIMONIAL GRID STYLES */
+        .testimonial-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial-img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            display: block;
+        }
+
+        /* PRODUCT SHOWCASE */
+        .product-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            margin-top: 30px;
+        }
+
+        .main-product-view {
+            text-align: center;
+        }
+
+        .main-product-view img {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: opacity 0.3s ease;
+        }
+
+        .product-details h3 {
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+        }
+
+        .price-tag {
+            font-size: 1.3rem;
+            color: var(--dior-gold);
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .active-shade-title {
+            font-size: 0.95rem;
+            color: var(--dior-black);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .shade-selector-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .shade-item-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 15px;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            background: var(--white);
+            transition: all 0.3s ease;
+        }
+
+        .shade-item-row:hover {
+            border-color: var(--dior-black);
+            background: var(--dior-nude);
+        }
+
+        .shade-info {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .shade-info .title {
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .shade-info .sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .qty-select {
+            padding: 6px 10px;
+            border: 1px solid var(--border-light);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.85rem;
+            outline: none;
+            background: var(--white);
+            cursor: pointer;
+        }
+
+        .qty-select:focus {
+            border-color: var(--dior-black);
+        }
+
+        .btn-buy-shade {
+            background: var(--dior-black);
+            color: var(--white);
+            border: none;
+            padding: 15px 30px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.3s ease;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .btn-buy-shade:hover {
+            background: var(--dior-gold);
+        }
+
+        .btn-reset-view {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px dashed var(--border-light);
+            padding: 10px 15px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-top: 10px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .btn-reset-view:hover {
+            border-color: var(--dior-black);
+            color: var(--dior-black);
+        }
+
+        /* FORM SECTION */
+        .contact-container {
+            max-width: 650px;
+            margin: 0 auto;
+            background: var(--white);
+            border: 1px solid var(--border-light);
+            padding: 45px;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 8px;
+            color: var(--dior-black);
+            font-weight: 600;
+        }
+
+        .form-group input[type="text"], .form-group input[type="tel"], .form-group textarea {
+            width: 100%;
+            padding: 12px 0;
+            border: none;
+            border-bottom: 1px solid var(--border-light);
+            font-family: inherit;
+            font-size: 0.9rem;
+            background: transparent;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-bottom-color: var(--dior-black);
+        }
+
+        .form-qty-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .total-price-box {
+            background: var(--dior-nude);
+            padding: 18px;
+            border-radius: 6px;
+            margin-top: 20px;
+            text-align: right;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--dior-black);
+            border: 1px solid var(--border-light);
+        }
+
+        .dior-btn {
+            display: block;
+            width: 100%;
+            background: var(--dior-black);
+            color: var(--white);
+            border: 1px solid var(--dior-black);
+            padding: 16px 0;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            border-radius: 4px;
+        }
+
+        .dior-btn:hover {
+            background: var(--whatsapp-green);
+            color: var(--white);
+            border-color: var(--whatsapp-green);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dior-black);
+            color: var(--white);
+            text-align: center;
+            padding: 50px 0;
+            margin-top: 60px;
+        }
+
+        .footer-sub {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--dior-gold);
+            margin-bottom: 20px;
+        }
+
+        .footer-copy {
+            font-size: 0.7rem;
+            color: #777;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 850px) {
+            .product-showcase { grid-template-columns: 1fr; }
+            .nav-container { flex-direction: column; gap: 15px; }
+            .nav-links { gap: 12px; flex-wrap: wrap; justify-content: center; }
+            .nav-links a { font-size: 0.7rem; }
+            .contact-container { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. NAVIGATION BAR -->
+    <nav>
+        <div class="container nav-container">
+            <a href="#utama">
+                <img src="logo.jpeg" alt="NAFA BEAUTY Logo" class="brand-logo-img">
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#utama">Utama</a></li>
+                <li><a href="#tentang-produk">Tentang Produk</a></li>
+                <li><a href="#kelebihan">Kelebihan</a></li>
+                <li><a href="#cara-penggunaan">Cara Penggunaan</a></li>
+                <li><a href="#tona-warna">Tona Warna</a></li>
+                <li><a href="#testimoni">Testimoni</a></li>
+                <li><a href="#pesan-beli">Pesan/Beli</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 1. UTAMA (HERO SECTION) -->
+    <header class="hero" id="utama">
+        <div class="container">
+            <img src="logo.jpeg" alt="NAFA BEAUTY Logo" class="hero-logo-img">
+            <img src="hero-banner.jpeg" alt="NAFA BEAUTY Click Pen Foundation Banner" class="hero-banner-img">
+        </div>
+    </header>
+
+    <main>
+
+        <!-- 2. TENTANG PRODUK SECTION -->
+        <section id="tentang-produk" class="container">
+            <div class="section-header">
+                <h2>Tentang Produk</h2>
+                <p>Mengenai NAFA BEAUTY Click Pen Foundation</p>
+            </div>
+            <img src="product-about.jpeg" alt="Tentang NAFA BEAUTY Click Pen Foundation" class="infographic-banner">
+        </section>
+
+        <!-- 3. KELEBIHAN SECTION -->
+        <section id="kelebihan" style="background: var(--dior-grey);">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Kelebihan Produk</h2>
+                    <p>Kenapa Pilih Click Pen Foundation?</p>
+                </div>
+                <img src="benefits.jpeg" alt="Kelebihan NAFA BEAUTY Click Pen Foundation" class="infographic-banner">
+            </div>
+        </section>
+
+        <!-- 4. CARA PENGGUNAAN SECTION -->
+        <section id="cara-penggunaan" class="container">
+            <div class="section-header">
+                <h2>Cara Penggunaan</h2>
+                <p>Langkah Mudah Untuk Flawless Glow</p>
+            </div>
+            <img src="steps.jpeg" alt="Langkah Penggunaan NAFA BEAUTY Click Pen Foundation" class="infographic-banner">
+        </section>
+
+        <!-- 5. TONA WARNA SECTION -->
+        <section id="tona-warna" class="container">
+            <div class="section-header">
+                <h2>Pilihan Tona Warna</h2>
+                <p>Pilih Kuantiti Tona Yang Anda Mahukan</p>
+            </div>
+
+            <img src="shades-header.jpeg" alt="Carta Tona Warna NAFA BEAUTY" class="infographic-banner">
+
+            <div class="product-showcase">
+                <div class="main-product-view">
+                    <!-- PAPARAN GAMBAR UTAMA -->
+                    <img id="main-shade-image" src="main-product.jpeg" alt="Produk Utama NAFA BEAUTY">
+                </div>
+
+                <div class="product-details">
+                    <h3>Click Pen Foundation</h3>
+                    <div class="price-tag">RM39.90 <small style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted);">(Setiap Satu)</small></div>
+                    <div class="active-shade-title" id="active-shade-name">Pilih Kuantiti Setiap Tona (cth: 10 unit):</div>
+
+                    <!-- SENARAI PILIHAN KUANTITI SETIAP SHADE -->
+                    <div class="shade-selector-list">
+                        
+                        <div class="shade-item-row">
+                            <div class="shade-info" onclick="previewShade('shade-vanilla-silk.jpeg', 'Vanilla Silk (Light Neutral)')">
+                                <span class="title">1. Vanilla Silk</span>
+                                <span class="sub">Light Neutral</span>
+                            </div>
+                            <select class="qty-select shade-sc-qty" data-shade="Vanilla Silk" onchange="syncWithForm('Vanilla Silk', this.value)">
+                                <option value="0">0 Unit</option>
+                                <option value="1">1 Unit</option>
+                                <option value="2">2 Unit</option>
+                                <option value="3">3 Unit</option>
+                                <option value="4">4 Unit</option>
+                                <option value="5">5 Unit</option>
+                                <option value="6">6 Unit</option>
+                                <option value="7">7 Unit</option>
+                                <option value="8">8 Unit</option>
+                                <option value="9">9 Unit</option>
+                                <option value="10">10 Unit</option>
+                            </select>
+                        </div>
+
+                        <div class="shade-item-row">
+                            <div class="shade-info" onclick="previewShade('shade-champagne-glow.jpeg', 'Champagne Glow (Light Medium Warm)')">
+                                <span class="title">2. Champagne Glow</span>
+                                <span class="sub">Light Medium Warm</span>
+                            </div>
+                            <select class="qty-select shade-sc-qty" data-shade="Champagne Glow" onchange="syncWithForm('Champagne Glow', this.value)">
+                                <option value="0">0 Unit</option>
+                                <option value="1">1 Unit</option>
+                                <option value="2">2 Unit</option>
+                                <option value="3">3 Unit</option>
+                                <option value="4">4 Unit</option>
+                                <option value="5">5 Unit</option>
+                                <option value="6">6 Unit</option>
+                                <option value="7">7 Unit</option>
+                                <option value="8">8 Unit</option>
+                                <option value="9">9 Unit</option>
+                                <option value="10">10 Unit</option>
+                            </select>
+                        </div>
+
+                        <div class="shade-item-row">
+                            <div class="shade-info" onclick="previewShade('shade-golden-sand.jpeg', 'Golden Sand (Medium Golden)')">
+                                <span class="title">3. Golden Sand</span>
+                                <span class="sub">Medium Golden</span>
+                            </div>
+                            <select class="qty-select shade-sc-qty" data-shade="Golden Sand" onchange="syncWithForm('Golden Sand', this.value)">
+                                <option value="0">0 Unit</option>
+                                <option value="1">1 Unit</option>
+                                <option value="2">2 Unit</option>
+                                <option value="3">3 Unit</option>
+                                <option value="4">4 Unit</option>
+                                <option value="5">5 Unit</option>
+                                <option value="6">6 Unit</option>
+                                <option value="7">7 Unit</option>
+                                <option value="8">8 Unit</option>
+                                <option value="9">9 Unit</option>
+                                <option value="10">10 Unit</option>
+                            </select>
+                        </div>
+
+                        <div class="shade-item-row">
+                            <div class="shade-info" onclick="previewShade('shade-cinnamon-latte.jpeg', 'Cinnamon Latte (Tan Warm)')">
+                                <span class="title">4. Cinnamon Latte</span>
+                                <span class="sub">Tan Warm</span>
+                            </div>
+                            <select class="qty-select shade-sc-qty" data-shade="Cinnamon Latte" onchange="syncWithForm('Cinnamon Latte', this.value)">
+                                <option value="0">0 Unit</option>
+                                <option value="1">1 Unit</option>
+                                <option value="2">2 Unit</option>
+                                <option value="3">3 Unit</option>
+                                <option value="4">4 Unit</option>
+                                <option value="5">5 Unit</option>
+                                <option value="6">6 Unit</option>
+                                <option value="7">7 Unit</option>
+                                <option value="8">8 Unit</option>
+                                <option value="9">9 Unit</option>
+                                <option value="10">10 Unit</option>
+                            </select>
+                        </div>
+
+                        <div class="shade-item-row">
+                            <div class="shade-info" onclick="previewShade('toffe-bronze-shade.jpeg', 'Toffee Bronze (Deep Neutral)')">
+                                <span class="title">5. Toffee Bronze</span>
+                                <span class="sub">Deep Neutral</span>
+                            </div>
+                            <select class="qty-select shade-sc-qty" data-shade="Toffee Bronze" onchange="syncWithForm('Toffee Bronze', this.value)">
+                                <option value="0">0 Unit</option>
+                                <option value="1">1 Unit</option>
+                                <option value="2">2 Unit</option>
+                                <option value="3">3 Unit</option>
+                                <option value="4">4 Unit</option>
+                                <option value="5">5 Unit</option>
+                                <option value="6">6 Unit</option>
+                                <option value="7">7 Unit</option>
+                                <option value="8">8 Unit</option>
+                                <option value="9">9 Unit</option>
+                                <option value="10">10 Unit</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <button class="btn-buy-shade" onclick="scrollToForm()">Teruskan Ke Pesanan</button>
+                    <button class="btn-reset-view" onclick="resetToMainScreenshot()">Lihat Gambar Utama Produk</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. TESTIMONI PELANGGAN SECTION -->
+        <section id="testimoni" style="background: var(--dior-nude);">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Testimoni Pelanggan</h2>
+                    <p>Apa Kata Mereka Yang Dah Cuba?</p>
+                </div>
+
+                <div class="testimonial-grid">
+                    <img src="IMG-20260722-WA0042.jpg" alt="Testimoni NAFA BEAUTY Click Pen Foundation Banner" class="testimonial-img">
+                    <img src="IMG-20260722-WA0043.jpg" alt="Ulasan Pelanggan NAFA BEAUTY Click Pen Foundation" class="testimonial-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. PESAN / BELI SECTION -->
+        <section id="pesan-beli" style="background: var(--dior-grey);">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Beli / Hubungi Kami</h2>
+                    <p>TETAPKAN KUANTITI PRODUK & ISI MAKLUMAT PESANAN</p>
+                </div>
+
+                <img src="purchase-header.jpeg" alt="Cara Pembelian NAFA BEAUTY" class="infographic-banner" style="max-width: 650px; margin: 0 auto 30px auto;">
+
+                <div class="contact-container">
+                    <form id="whatsapp-form" onsubmit="sendToWhatsApp(event)">
+                        <div class="form-group">
+                            <label for="name">Nama Penuh</label>
+                            <input type="text" id="name" required placeholder="NAMA ANDA">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Nombor Telefon</label>
+                            <input type="tel" id="phone" required placeholder="012 345 6789">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Senarai Kuantiti Produk (RM39.90 / unit)</label>
+                            <div class="form-qty-list">
+                                
+                                <div class="shade-item-row">
+                                    <div class="shade-info">
+                                        <span class="title">Vanilla Silk</span>
+                                        <span class="sub">Light Neutral</span>
+                                    </div>
+                                    <select class="qty-select form-sc-qty" data-shade="Vanilla Silk" onchange="syncWithShowcase('Vanilla Silk', this.value); calculateTotal();">
+                                        <option value="0">0 Unit</option>
+                                        <option value="1">1 Unit</option>
+                                        <option value="2">2 Unit</option>
+                                        <option value="3">3 Unit</option>
+                                        <option value="4">4 Unit</option>
+                                        <option value="5">5 Unit</option>
+                                        <option value="6">6 Unit</option>
+                                        <option value="7">7 Unit</option>
+                                        <option value="8">8 Unit</option>
+                                        <option value="9">9 Unit</option>
+                                        <option value="10">10 Unit</option>
+                                    </select>
+                                </div>
+
+                                <div class="shade-item-row">
+                                    <div class="shade-info">
+                                        <span class="title">Champagne Glow</span>
+                                        <span class="sub">Light Medium Warm</span>
+                                    </div>
+                                    <select class="qty-select form-sc-qty" data-shade="Champagne Glow" onchange="syncWithShowcase('Champagne Glow', this.value); calculateTotal();">
+                                        <option value="0">0 Unit</option>
+                                        <option value="1">1 Unit</option>
+                                        <option value="2">2 Unit</option>
+                                        <option value="3">3 Unit</option>
+                                        <option value="4">4 Unit</option>
+                                        <option value="5">5 Unit</option>
+                                        <option value="6">6 Unit</option>
+                                        <option value="7">7 Unit</option>
+                                        <option value="8">8 Unit</option>
+                                        <option value="9">9 Unit</option>
+                                        <option value="10">10 Unit</option>
+                                    </select>
+                                </div>
+
+                                <div class="shade-item-row">
+                                    <div class="shade-info">
+                                        <span class="title">Golden Sand</span>
+                                        <span class="sub">Medium Golden</span>
+                                    </div>
+                                    <select class="qty-select form-sc-qty" data-shade="Golden Sand" onchange="syncWithShowcase('Golden Sand', this.value); calculateTotal();">
+                                        <option value="0">0 Unit</option>
+                                        <option value="1">1 Unit</option>
+                                        <option value="2">2 Unit</option>
+                                        <option value="3">3 Unit</option>
+                                        <option value="4">4 Unit</option>
+                                        <option value="5">5 Unit</option>
+                                        <option value="6">6 Unit</option>
+                                        <option value="7">7 Unit</option>
+                                        <option value="8">8 Unit</option>
+                                        <option value="9">9 Unit</option>
+                                        <option value="10">10 Unit</option>
+                                    </select>
+                                </div>
+
+                                <div class="shade-item-row">
+                                    <div class="shade-info">
+                                        <span class="title">Cinnamon Latte</span>
+                                        <span class="sub">Tan Warm</span>
+                                    </div>
+                                    <select class="qty-select form-sc-qty" data-shade="Cinnamon Latte" onchange="syncWithShowcase('Cinnamon Latte', this.value); calculateTotal();">
+                                        <option value="0">0 Unit</option>
+                                        <option value="1">1 Unit</option>
+                                        <option value="2">2 Unit</option>
+                                        <option value="3">3 Unit</option>
+                                        <option value="4">4 Unit</option>
+                                        <option value="5">5 Unit</option>
+                                        <option value="6">6 Unit</option>
+                                        <option value="7">7 Unit</option>
+                                        <option value="8">8 Unit</option>
+                                        <option value="9">9 Unit</option>
+                                        <option value="10">10 Unit</option>
+                                    </select>
+                                </div>
+
+                                <div class="shade-item-row">
+                                    <div class="shade-info">
+                                        <span class="title">Toffee Bronze</span>
+                                        <span class="sub">Deep Neutral</span>
+                                    </div>
+                                    <select class="qty-select form-sc-qty" data-shade="Toffee Bronze" onchange="syncWithShowcase('Toffee Bronze', this.value); calculateTotal();">
+                                        <option value="0">0 Unit</option>
+                                        <option value="1">1 Unit</option>
+                                        <option value="2">2 Unit</option>
+                                        <option value="3">3 Unit</option>
+                                        <option value="4">4 Unit</option>
+                                        <option value="5">5 Unit</option>
+                                        <option value="6">6 Unit</option>
+                                        <option value="7">7 Unit</option>
+                                        <option value="8">8 Unit</option>
+                                        <option value="9">9 Unit</option>
+                                        <option value="10">10 Unit</option>
+                                    </select>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- KOTAK JUMLAH HARGA -->
+                        <div class="total-price-box">
+                            Jumlah Unit: <span id="total-qty">0</span> unit<br>
+                            Jumlah Bayaran: <span id="total-price" style="color: var(--dior-gold);">RM 0.00</span>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 20px;">
+                            <label for="message">Alamat Penghantaran / Mesej</label>
+                            <textarea id="message" rows="3" required placeholder="MASUKKAN ALAMAT LENGKAP PENGHANTARAN"></textarea>
+                        </div>
+
+                        <button type="submit" class="dior-btn">Hantar Pesanan Ke WhatsApp</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <img src="logo.jpeg" alt="NAFA BEAUTY Logo" class="footer-logo-img">
+            <div class="footer-sub">Be Confident. Be You. ♡</div>
+            <div class="footer-copy">&copy; 2026 NAFA BEAUTY. ALL RIGHTS RESERVED.</div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT KUANTITI & KIRAAN AUTOMATIK -->
+    <script>
+        const PRICE_PER_UNIT = 39.90;
+        const mainProductPath = "main-product.jpeg";
+
+        // Fungsi Melihat Gambar Tona
+        function previewShade(fullImageFilename, shadeTitle) {
+            const mainImg = document.getElementById('main-shade-image');
+            const mainTitle = document.getElementById('active-shade-name');
+
+            mainImg.style.opacity = '0.2';
+
+            const testImg = new Image();
+            testImg.src = fullImageFilename;
+
+            testImg.onload = function() {
+                mainImg.src = fullImageFilename;
+                mainImg.style.opacity = '1';
+            };
+
+            testImg.onerror = function() {
+                mainImg.src = mainProductPath;
+                mainImg.style.opacity = '1';
+            };
+
+            mainTitle.innerText = "Paparan: " + shadeTitle;
+        }
+
+        // Reset Gambar Utama
+        function resetToMainScreenshot() {
+            const mainImg = document.getElementById('main-shade-image');
+            const mainTitle = document.getElementById('active-shade-name');
+
+            mainImg.style.opacity = '0.2';
+            setTimeout(() => {
+                mainImg.src = mainProductPath;
+                mainImg.style.opacity = '1';
+            }, 150);
+
+            mainTitle.innerText = "Pilih Kuantiti Setiap Tona (cth: 10 unit):";
+        }
+
+        // Senkronisasi Kuantiti Dari Showcase Ke Form Pesanan
+        function syncWithForm(shadeName, qty) {
+            const formSelect = document.querySelector(`.form-sc-qty[data-shade="${shadeName}"]`);
+            if (formSelect) {
+                formSelect.value = qty;
+            }
+            calculateTotal();
+        }
+
+        // Senkronisasi Kuantiti Dari Form Pesanan Ke Showcase
+        function syncWithShowcase(shadeName, qty) {
+            const showcaseSelect = document.querySelector(`.shade-sc-qty[data-shade="${shadeName}"]`);
+            if (showcaseSelect) {
+                showcaseSelect.value = qty;
+            }
+            calculateTotal();
+        }
+
+        // Kira Jumlah Keseluruhan
+        function calculateTotal() {
+            const formSelects = document.querySelectorAll('.form-sc-qty');
+            let totalQty = 0;
+
+            formSelects.forEach(select => {
+                totalQty += parseInt(select.value, 10) || 0;
+            });
+
+            const totalPrice = totalQty * PRICE_PER_UNIT;
+
+            document.getElementById('total-qty').innerText = totalQty;
+            document.getElementById('total-price').innerText = "RM " + totalPrice.toFixed(2);
+        }
+
+        // Skrol Ke Form Pesanan
+        function scrollToForm() {
+            document.getElementById('pesan-beli').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Hantar Pesanan Ke WhatsApp
+        function sendToWhatsApp(event) {
+            event.preventDefault();
+
+            const phoneNumber = "60199644619"; 
+            const name = document.getElementById('name').value;
+            const userPhone = document.getElementById('phone').value;
+            const address = document.getElementById('message').value;
+
+            // Kumpul Semua Kuantiti Produk Yang Dipilih
+            const formSelects = document.querySelectorAll('.form-sc-qty');
+            const selectedItems = [];
+            let totalQty = 0;
+
+            formSelects.forEach(select => {
+                const qty = parseInt(select.value, 10) || 0;
+                if (qty > 0) {
+                    const shadeName = select.getAttribute('data-shade');
+                    selectedItems.push(`${qty}x ${shadeName}`);
+                    totalQty += qty;
+                }
+            });
+
+            if (totalQty === 0) {
+                alert("Sila pilih sekurang-kurangnya 1 unit produk untuk membuat pesanan!");
+                return;
+            }
+
+            const totalAmount = (totalQty * PRICE_PER_UNIT).toFixed(2);
+            const itemsListText = selectedItems.join(", ");
+
+            const textMessage = `Salam / Hi NAFA BEAUTY,%0A%0ASaya ingin membuat pesanan Click Pen Foundation (RM39.90/unit):%0A%0A*Nama:* ${encodeURIComponent(name)}%0A*No. Telefon:* ${encodeURIComponent(userPhone)}%0A*Pesanan:* ${encodeURIComponent(itemsListText)}%0A*Jumlah Unit:* ${totalQty} unit%0A*Jumlah Bayaran:* RM ${totalAmount}%0A*Alamat Penghantaran:* ${encodeURIComponent(address)}%0A%0ATerima kasih!`;
+
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${textMessage}`;
+            window.open(whatsappURL, '_blank');
+        }
+    </script>
+
+</body>
+</html>
